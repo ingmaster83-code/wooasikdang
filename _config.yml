@@ -1,0 +1,34 @@
+title: 우아식당 - 전국 동네 맛집·식당 찾기 (치킨·중국집·분식·카페)
+description: >-
+  전국 치킨·피자·중국집·분식·고깃집·일식·카페 등 영업 중인 식당 89만여 곳을 동네별·종류별로 모았습니다.
+  우리 동네 맛집의 주소와 전화번호, 오래된 순 목록을 공공데이터로 한 번에 확인하세요.
+url: "https://wooasikdang.wooahouse.com"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+author: WooaHouse
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - data/
+  - "*.py"
+  - "*.log"
+  - README.md
+  - .gitignore
+  - .env
+  - vendor/
+  - _rawdata/
+
+# 설계 메모: 행안부 LOCALDATA 일반음식점·휴게음식점·제과점 CSV(영업/정상)를 scripts/process_data.py 로 동 단위 집계한
+# _rawdata/fd_{시도}.json 을 읽어 시도→시군구→동 허브 + 종류×(전국/시도/시군구/동) 목록을 생성한다(_plugins/food_generator.rb).
+# 개별 업소 상세 페이지는 만들지 않는다(약 90만 곳 → 용량 한도). 사이트맵은 플러그인이 분할 생성.

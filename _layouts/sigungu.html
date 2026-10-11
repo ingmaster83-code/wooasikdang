@@ -1,0 +1,52 @@
+---
+layout: default
+---
+
+<div class="page-with-sidebar">
+<div class="region-page">
+
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a>
+    <span>›</span>
+    <a href="/region/{{ page.doShort | uri_escape }}/">{{ page.doShort }}</a>
+    <span>›</span>
+    <span>{{ page.sigungu }}</span>
+  </nav>
+
+  <div class="region-page-header">
+    <h1>🍚 {{ page.sgLabel }} 맛집·식당</h1>
+    <p>{{ page.doShort }} {{ page.sigungu }} · 식당·카페·빵집 총 {{ page.totalCount }}곳</p>
+  </div>
+
+  <p class="summary-p">{{ page.summary }}</p>
+
+  <div class="ad-slot">
+    {% include ad.html %}
+  </div>
+
+  <div class="section-title" style="margin:8px 0 12px;">🏷️ {{ page.sgLabel }} 종류별</div>
+  <div class="cat-btn-grid">
+    {% for c in page.catChips %}<a class="cat-btn" href="/cat/{{ c.slug }}/{{ page.doShort | uri_escape }}/{{ page.sgSlug | uri_escape }}/"><span class="ico">{{ c.icon }}</span>{{ c.label }}<small>{{ c.count }}곳</small></a>
+    {% endfor %}
+  </div>
+
+  <div class="section-title" style="margin:32px 0 12px;">📍 동네별 (식당 많은 순)</div>
+  <div class="region-grid">
+    {% for d in page.dongList %}
+    <a href="/region/{{ page.doShort | uri_escape }}/{{ page.sgSlug | uri_escape }}/{{ d.name | uri_escape }}/" class="region-btn">
+      <span class="region-icon">📍</span>{{ d.name }} <span style="color:#9CA3AF;font-size:.82rem;">({{ d.count }})</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% include faq.html %}
+
+  <div class="tip-box">
+    <h2>{{ page.sgLabel }} 식당 이용 전 확인하세요</h2>
+    <p>위 목록은 공공 인허가 데이터에서 영업/정상 상태로 등록된 업소입니다. 휴업·폐업이 반영되기까지 시차가 있으니 방문 전에 전화로 영업 여부와 메뉴, 영업 시간을 확인하세요.</p>
+    <p style="margin-top:8px;"><a href="/region/{{ page.doShort | uri_escape }}/">{{ page.doShort }} 전체 맛집 →</a></p>
+  </div>
+
+</div>
+<aside class="tool-sidebar"></aside>
+</div>

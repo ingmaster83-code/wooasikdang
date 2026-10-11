@@ -1,0 +1,48 @@
+---
+layout: default
+title: 맛집·식당 검색 - 동네·시군구로 찾기
+description: 동네 이름이나 시군구 이름으로 전국 맛집·식당 목록을 찾아보세요. 예) 역삼동, 해운대구, 수원시 영통구
+---
+
+<div class="section">
+  <nav class="breadcrumb"><a href="/">홈</a> <span>›</span> <span>검색</span></nav>
+  <h1 style="font-size:1.6rem;font-weight:800;margin:20px 0 24px;">🔍 동네 맛집 검색</h1>
+
+  <div class="search-wrap" style="max-width:100%;margin-bottom:24px;">
+    <input type="text" id="searchInput" class="search-input"
+           placeholder="예) 역삼동, 해운대구, 수원시 영통구..."
+           autocomplete="off" style="border:1px solid #E5E7EB;">
+    <button class="search-btn" onclick="doSearch()">검색</button>
+  </div>
+
+  <p id="searchStatus" style="color:#6B7280;font-size:.87rem;margin-bottom:16px;">동네 이름이나 시군구 이름을 입력하세요. 종류(치킨·중국집 등)는 동네 페이지에서 고를 수 있습니다.</p>
+  <ul class="office-list" id="resultList"></ul>
+</div>
+
+<script>
+let items = null;
+(async () => {
+  const resp = await fetch('/search_index.json');
+  items = await resp.json();
+  items.forEach(f => { f.h = (f.t + ' ' + f.do + ' ' + f.dg).toLowerCase(); });
+  document.getElementById('searchStatus').textContent = `총 ${items.length.toLocaleString()}개 동네·시군구 검색 가능`;
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { document.getElementById('searchInput').value = q; doSearch(); }
+})();
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function url(f) { return '/region/' + encodeURIComponent(f.do) + '/' + encodeURIComponent(f.sg) + '/' + (f.dg ? encodeURIComponent(f.dg) + '/' : ''); }
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q || !items) return;
+  const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const results = [];
+  for (const f of items) {
+    if (toks.every(t => f.h.includes(t))) { results.push(f); if (results.length >= 100) break; }
+  }
+  document.getElementById('searchStatus').textContent = `"${q}" 검색 결과: ${results.length}${results.length >= 100 ? '+' : ''}개`;
+  const list = document.getElementById('resultList');
+  if (results.length === 0) { list.innerHTML = '<li style="grid-column:1/-1;color:#6B7280;">검색 결과가 없습니다.</li>'; return; }
+  list.innerHTML = results.map(f => `<li><a href="${url(f)}"><b>${esc(f.t)} 맛집</b><small>${esc(f.do)}${f.dg ? ' · 동네' : ' · 시군구'} · 식당 ${f.n.toLocaleString()}곳</small></a></li>`).join('');
+}
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+</script>
